@@ -5,7 +5,7 @@ Notes for AI coding agents working in this repository.
 ## What this repo is
 
 VictorX11 is a fork of [termux/termux-x11](https://github.com/termux/termux-x11), the Termux X11 server
-add-on. As of 2026-12-12 it carries **no Victorious-specific code**: the tree matches upstream, and the most
+add-on. As of 2026-12-12 it carried **no Victorious-specific code** (2026-12-22: debug signing changed, see rule 3): the tree matches upstream, and the most
 recent commit is an automated Gradle wrapper bump. VictorSuite's README lists it as `com.termux.x11`, a public
 fork with no GitHub Release that has not been tested on a device.
 
@@ -24,6 +24,11 @@ The upstream README explains setup and usage. Do not rewrite it here.
 3. **Signing.** The `sharedUid` APK uses `android:sharedUserId="com.termux"`, so it installs only next to a Termux
    app signed with the **same key**. In the fleet that app is VictorSuite (also `com.termux`). A sharedUid build
    signed with any other key will not install beside it.
+   Since 2026-12-22 debug and CI builds sign with VictorSuite's public debug keystore
+   (`lorie-app/victorsuite-debug.keystore`, the same file as VictorSuite's `app/victorsuite-debug.keystore`), the one
+   Victorious-specific change here. VictorSuite will install this `sharedUid` build as its X11 companion instead of its
+   old prebuilt X11 library (VictorSuite `docs/TESSERA_PLAN.md`, T2a). **Pending owner step:** release builds need
+   VictorSuite's release signing key as a CI secret here; until then every build is debug-signed.
 4. **No fleet integration** belongs in this repo unless the owner asks for it. VictorSuite talks to the X server
    through its own X11 channel.
 5. No releases, tags or deploys without the owner's explicit say-so.
