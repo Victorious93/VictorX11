@@ -31,7 +31,9 @@ The upstream README explains setup and usage. Do not rewrite it here.
    VictorSuite's release signing key as a CI secret here; until then every build is debug-signed.
 4. **No fleet integration** belongs in this repo unless the owner asks for it. VictorSuite talks to the X server
    through its own X11 channel.
-5. No releases, tags or deploys without the owner's explicit say-so.
+5. No releases, tags or deploys without the owner's explicit say-so. Exception the owner approved on 2026-12-22: CI publishes the
+   `sharedUid` APK as the `victorsuite-nightly` prerelease on every push to `master`, for VictorSuite's Companion
+   Apps screen. Anything beyond that still needs the owner.
 
 ## Build
 

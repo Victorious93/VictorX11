@@ -98,6 +98,27 @@ jobs:
           ./shell-loader/build/outputs/companion/termux-x11-*-all.deb
           ./shell-loader/build/outputs/companion/termux-x11-*-any.pkg.tar.xz
 
+    # Victorious fleet: publish the sharedUid build as a prerelease so VictorSuite's Companion Apps
+    # screen can find, verify (SHA-256 asset digest) and install it. Debug-signed with VictorSuite's public
+    # debug keystore until the owner adds VictorSuite's release key; hence a prerelease. Owner OK: 2026-12-22.
+    - name: Update VictorSuite prerelease
+      uses: andelf/nightly-release@main
+      if: github.repository == 'Victorious93/VictorX11' && github.ref == 'refs/heads/master'
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: victorsuite-nightly
+        name: 'VictorX11 for VictorSuite (test-signed) $$'
+        draft: false
+        prerelease: true
+        body: |
+          X11 app for VictorSuite: the sharedUid build (package com.termux.x11, sharedUserId com.termux).
+          Signed with VictorSuite's public debug key, so it installs beside VictorSuite debug builds only.
+          Install it from VictorSuite: left drawer, Companion Apps, with "Include prereleases" on.
+          Not tested on a phone. Based on ${{ github.sha }}
+        files: |
+          ./lorie-app/build/outputs/apk/sharedUid/release/termux-x11-universal-sharedUid-release.apk
+
   dependabot-merge:
     name: "Dependabot merge"
     needs: build
